@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Parents — With All My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #faf8f5;
+            --warm-white: #ffffff;
+            --gold: #c9a96e;
+            --deep-gold: #a08050;
+            --charcoal: #2c2c2c;
+            --soft-gray: #6b6b6b;
+            --rose: #e8d5d0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #faf8f5 0%, #f0ebe3 100%);
+            position: relative;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a96e' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 300;
+            color: var(--charcoal);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease 0.3s forwards;
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            color: var(--deep-gold);
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 2rem;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease 0.6s forwards;
+        }
+
+        .hero-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--soft-gray);
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease 0.9s forwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: fadeInUp 1.5s ease 1.2s forwards, bounce 2s infinite 2s;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        /* Letter Section */
+        .letter-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .letter-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 300;
+            color: var(--charcoal);
+            margin-bottom: 1rem;
+        }
+
+        .letter-header p {
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .letter-body {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            line-height: 2.2;
+            color: var(--charcoal);
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .letter-body p {
+            margin-bottom: 2rem;
+            text-indent: 2rem;
+        }
+
+        .letter-body p:first-child {
+            text-indent: 0;
+        }
+
+        .letter-body p:first-child::first-letter {
+            font-size: 3.5rem;
+            float: left;
+            line-height: 0.8;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            color: var(--deep-gold);
+            font-weight: 600;
+        }
+
+        .highlight {
+            background: linear-gradient(180deg, transparent 60%, rgba(201, 169, 110, 0.2) 60%);
+            padding: 0 4px;
+        }
+
+        /* Photo Gallery */
+        .gallery-section {
+            background: var(--warm-white);
+            padding: 6rem 2rem;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-header p {
+            color: var(--soft-gray);
+            font-size: 1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            aspect-ratio: 4/5;
+            background: #eee;
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+            color: white;
+            padding: 2rem 1.5rem 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+        }
+
+        /* Featured Photo Section */
+        .featured-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .featured-photo {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .featured-photo img {
+            width: 100%;
+            display: block;
+        }
+
+        .featured-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            padding: 3rem 2rem 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+        }
+
+        /* Timeline / Journey Section */
+        .journey-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 8rem 2rem;
+        }
+
+        .journey-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .journey-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 300;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            padding-left: 2rem;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3rem;
+            top: 0.5rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid var(--cream);
+            box-shadow: 0 0 0 1px var(--gold);
+        }
+
+        .timeline-item h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--deep-gold);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .timeline-item p {
+            color: var(--soft-gray);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Promise Section */
+        .promise-section {
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: var(--cream);
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promise-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.03) 0%, transparent 70%);
+        }
+
+        .promise-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .promise-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .promise-section h2 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .promise-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            line-height: 2.2;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 3rem;
+        }
+
+        .promise-signature {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--gold);
+            margin-top: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--cream);
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--soft-gray);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        footer .heart {
+            color: #c9a96e;
+            display: inline-block;
+            animation: heartbeat 2s infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -2rem;
+            }
+
+            .letter-body {
+                text-align: left;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--deep-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-subtitle">A Letter of Gratitude</div>
+            <h1>To the Two People<br>Who <span>Never Gave Up</span> on Me</h1>
+            <div class="hero-divider"></div>
+            <p class="hero-quote">"When I had nothing left to offer, you offered me everything. When I couldn't see my own worth, you saw it for me."</p>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Letter Section -->
+    <section class="letter-section">
+        <div class="letter-header">
+            <p>Dear Ammi & Abu</p>
+            <h2>Words I Should Have Said Sooner</h2>
+        </div>
+        <div class="letter-body">
+            <p>There are debts in this life that can never be repaid, and love that asks for nothing in return. I have known both, because I have known you.</p>
+
+            <p>I know I put you through hell. I know there were nights you couldn't sleep, days you couldn't eat, and moments where you must have wondered if the child you raised was gone forever. I said things I didn't mean. I did things I can't take back. I was lost in a darkness so deep I couldn't see the light you were holding for me.</p>
+
+            <p>But you never let that light go out.</p>
+
+            <p>When I was in rehab, shaking and broken and so full of shame I couldn't look anyone in the eye, <span class="highlight">you were there</span>. Not with judgment. Not with "I told you so." You were there with love that didn't make sense — love that defied every reason I gave you to walk away. You sat with me in my worst moments. You held my hand through withdrawal. You drove me to meetings. You answered my calls at 3 AM when I was scared of my own thoughts.</p>
+
+            <p>You gave me something I didn't think I deserved: a <span class="highlight">second chance</span>. You believed in my recovery before I believed in it myself. You saw the person I could become when all I could see was the person I had been.</p>
+
+            <p>I will never forget the day I finally understood what you had done for me. It wasn't the day I got my chip, or the day I moved into my own place, or even the day I said "I'm sorry." It was the ordinary Tuesday when I woke up clear-headed, looked in the mirror, and realized I was alive because you refused to let me die.</p>
+
+            <p>Every breath I take now is a gift you helped me unwrap. Every good decision I make, every healthy boundary I set, every ammient of peace I feel — it all traces back to you standing in the fire with me and not getting burned.</p>
+
+            <p>I am not perfect. Recovery is not a straight line. But I am here. I am fighting. And I am grateful. Not just for the second chance, but for the first chance you gave me by being my parents, and every chance after that when I didn't deserve it.</p>
+
+            <p>This is my promise to you: I will not waste what you saved. I will live a life that honors your faith in me. I will be the son you always believed I could be. And I will spend every day I have left trying to love you half as well as you have loved me.</p>
+        </div>
+    </section>
+
+    <!-- Featured Photo -->
+    <section class="featured-section">
+        <div class="featured-photo">
+            <img src="parents_ndu.jpg" alt="Ammi and Abu together">
+            <div class="featured-caption">The two pillars who held up my world when I couldn't stand on my own</div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="gallery-section">
+        <div class="gallery-container">
+            <div class="gallery-header">
+                <h2>Moments That Matter</h2>
+                <p>The faces that never stopped believing in me</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="mom_smiling.jpg" alt="Ammi smiling">
+                    <div class="gallery-caption">Her smile — the first light I saw in my darkest days</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="dad_profile.jpg" alt="Abu">
+                    <div class="gallery-caption">His strength — quiet, unshakable, always there</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="family_couch.jpg" alt="Family on couch">
+                    <div class="gallery-caption">Ordinary moments that became my sanctuary</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="mom_portrait.jpg" alt="Ammi portrait">
+                    <div class="gallery-caption">The woman who taught me that love is a choice, not a feeling</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="family_sunset.jpg" alt="Family at sunset">
+                    <div class="gallery-caption">New beginnings, painted in the colors of hope</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="three_men.jpg" alt="Three men outdoors">
+                    <div class="gallery-caption">Brotherhood and friendship — the family I chose, and the family that chose me</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey Timeline -->
+    <section class="journey-section">
+        <div class="journey-header">
+            <h2>The Journey You Walked With Me</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>The Darkest Night</h3>
+                <p>When I hit rock bottom and couldn't see a way out, you didn't turn away. You saw me at my most unlovable and chose to love me anyway. That is the bravest thing I have ever witnessed.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Rehab & Recovery</h3>
+                <p>You sat with me through the hardest days. You celebrated the smallest victories. You reminded me who I was when I had forgotten. You gave me the strength to keep going when I wanted to quit.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Rebuilding Trust</h3>
+                <p>You didn't demand instant perfection. You gave me space to grow, room to stumble, and grace to get back up. You taught me that love is patient in ways I never understood before.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Today & Tomorrow</h3>
+                <p>Every day sober is a testament to your love. Every healthy choice is a thank you. Every time I choose life over escape, I am choosing the future you believed I had.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promise Section -->
+    <section class="promise-section">
+        <div class="promise-content">
+            <h2>I Promise to Honor<br>the <span>Second Chance</span> You Gave Me</h2>
+            <p class="promise-text">
+                I will live with integrity. I will be honest, even when it's hard. I will reach out before I fall. I will remember where I came from, and who stood by me when I had nothing to offer. I will love you not just with words, but with the life I build. Every day I stay clean, every kind act I perform, every ammient of peace I find — it is all for you, and for the person you helped me become.
+            </p>
+            <div class="promise-signature">With eternal gratitude,<br>Your Son</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with <span class="heart">♥</span> for the two people who never stopped believing</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.6;">"We are not defined by our worst moments, but by the love that carries us through them."</p>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // Smooth parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+                hero.style.opacity = 1 - (scrolled / window.innerHeight) * 0.8;
+            }
+        });
+
+        // Add subtle hover effect to letter paragraphs
+        document.querySelectorAll('.letter-body p').forEach(p => {
+            p.addEventListener('mouseenter', function() {
+                this.style.color = '#1a1a1a';
+                this.style.transition = 'color 0.3s ease';
+            });
+            p.addEventListener('mouseleave', function() {
+                this.style.color = '';
+            });
+        });
+    </script>
+
+</body>
+</html>
